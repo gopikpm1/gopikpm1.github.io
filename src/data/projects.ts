@@ -7,6 +7,7 @@ export interface ProjectLink {
 
 export interface Project {
   id: string;
+  display?: boolean;
   icon: string;
   badge: string;
   /** 'org' renders the blue badge variant (organization project) */
@@ -269,6 +270,7 @@ export const projects: Project[] = [
   },
   {
     id: 'proj-planets360',
+    display: false,
     icon: 'fas fa-meteor',
     badge: 'Freelance Project',
     logo: {
@@ -321,3 +323,6 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+const hiddenProjectAnchors = new Set(projects.filter((p) => p.display === false).map((p) => `#${p.id}`));
+export const isVisibleProjectLink = (link: { href: string }) => !hiddenProjectAnchors.has(link.href);

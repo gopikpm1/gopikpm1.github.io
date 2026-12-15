@@ -1,5 +1,8 @@
 ---
 import { skills } from '../data/skills';
+import { isVisibleProjectLink } from '../data/projects';
+
+const displayedSkills = skills.map((skill) => ({ ...skill, appliedIn: skill.appliedIn?.filter(isVisibleProjectLink) }));
 ---
 
 <!-- Skills Section -->
@@ -14,7 +17,7 @@ import { skills } from '../data/skills';
 
     <div class="skills-grid">
       {
-        skills.map((skill) => (
+        displayedSkills.map((skill) => (
           <div class="skill-card">
             <h3 class="skill-category">
               <i class={skill.icon} /> {skill.category}
@@ -24,7 +27,7 @@ import { skills } from '../data/skills';
                 <span class="tag">{tag}</span>
               ))}
             </div>
-            {skill.appliedIn && (
+            {!!skill.appliedIn?.length && (
               <div class="applied-in">
                 <span class="applied-in-label">Applied in:</span>
                 {skill.appliedIn.map((project) => (

@@ -1,5 +1,6 @@
 ---
 import { experience } from '../data/experience';
+import { isVisibleProjectLink } from '../data/projects';
 ---
 
 <!-- Experience Section -->
@@ -41,7 +42,7 @@ import { experience } from '../data/experience';
                 <p class="exp-projects-label">
                   <i class="fas fa-folder-open" /> {job.keyProjectsLabel}
                 </p>
-                {job.keyProjects.map((project) => (
+                {job.keyProjects.filter(isVisibleProjectLink).map((project) => (
                   <a href={project.href} class="chip-link">
                     {project.label}
                   </a>

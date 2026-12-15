@@ -13,7 +13,7 @@ import { projects } from '../data/projects';
 
     <div class="projects-grid">
       {
-        projects.map((project) => (
+        projects.filter((project) => project.display !== false).map((project) => (
           <div class="project-card" id={project.id}>
             {
               project.logo ? (
